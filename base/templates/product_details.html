@@ -1,0 +1,45 @@
+{% extends "main.html" %}
+{% load static %}
+
+{% block content %}
+
+<div class="product-details-container" style="display: flex; padding: 20px; max-width: 1000px; margin: 50px auto; border: 1px solid #ccc; border-radius: 8px;">
+    
+    <div class="image-section" style="flex: 1; padding-right: 20px;">
+        <img src="{{ product.product_image.url }}" alt="{{ product.products_name }}" style="max-width: 100%; height: auto; border-radius: 4px;">
+    </div>
+    
+    <div class="details-section" style="flex: 2;">
+        <h1 style="border-bottom: 2px solid #eee; padding-bottom: 10px; margin-bottom: 20px;">{{ product.products_name }}</h1>
+        
+        <p style="font-size: 1.2em; color: #555; line-height: 1.6;">
+            *Description:* {{ product.products_desc }}
+        </p>
+        
+        <h2 style="color: #007bff; margin-top: 20px;">Price: Rs {{ product.products_price }}</h2>
+        
+        <p style="margin-top: 15px;">
+            *Category:* {{ product.products_category.category_name }}
+        </p>
+        
+        {% if product.trending %}
+        <span style="background-color: #ffc107; color: #343a40; padding: 5px 10px; border-radius: 4px; font-weight: bold; display: inline-block; margin-top: 10px;">🔥 Trending Product</span>
+        {% endif %}
+        
+        {% if product.offer %}
+        <span style="background-color: #dc3545; color: white; padding: 5px 10px; border-radius: 4px; font-weight: bold; display: inline-block; margin-top: 10px; margin-left: 10px;">🏷️ Special Offer</span>
+        {% endif %}
+
+        <div style="margin-top: 30px;">
+            <a href="{% url 'addtocart' product.id %}" class="add-to-cart-btn" style="background-color: #28a745; color: white; padding: 10px 20px; text-decoration: none; border-radius: 5px; font-size: 1.1em;">
+                Add to Cart
+            </a>
+            <a href="{% url 'home' %}" style="margin-left: 15px; color: #007bff; text-decoration: none;">
+                ← Back to Home
+            </a>
+        </div>
+        
+    </div>
+</div>
+
+{% endblock content %}

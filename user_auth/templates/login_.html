@@ -1,0 +1,20 @@
+{% extends 'main.html' %}
+{% block content %}
+ 
+        <center>
+            <h2>Login template</h2>
+              <form action="" method="POST">
+                {% csrf_token %} 
+            
+                <label for="">Username</label>
+                <input type="text" name="username"> <br>
+
+                <label for="">Password</label>
+                <input type="password" name="password"> <br>
+
+                <input type="submit" value="Login">
+            
+            </form>
+        </center>
+ 
+    {% endblock content %}

@@ -1,0 +1,68 @@
+
+
+
+{% extends "main.html" %}
+{% csrf_token %}
+
+{% block content %}
+<div class="checkout-container" style="max-width: 800px; margin: 50px auto; padding: 30px; border: 1px solid #ccc; border-radius: 8px;">
+    
+    <h2 class="checkout-title" style="color: #4CAF50; margin-bottom: 30px; text-align: center;">
+        Checkout Details
+    </h2>
+    
+    <div style="font-size: 1.1em; color: #555; text-align: center; margin-bottom: 20px;">
+        You are proceeding with an order containing *{{ cartproducts|length }}* unique items.
+    </div>
+    
+    <h3 style="margin-top: 25px; color: #333; text-align: center; border-bottom: 1px solid #eee; padding-bottom: 15px;">
+        Order Total: ₹{{ TA }}
+    </h3>
+
+    <form method="POST" action="{% url 'checkout' %}">
+        {% csrf_token %}
+
+        <div class="address-section" style="margin-top: 30px; text-align: left;">
+            <h4 style="color: #007bff; margin-bottom: 15px;">Shipping Address</h4>
+            
+            <label for="address_line1" style="display: block; margin-bottom: 5px; font-weight: bold;">Address Line 1:</label>
+            <input type="text" id="address_line1" name="address_line1" required 
+                   style="width: 100%; padding: 10px; margin-bottom: 15px; border: 1px solid #ccc; border-radius: 4px;">
+
+            <label for="city" style="display: block; margin-bottom: 5px; font-weight: bold;">City:</label>
+            <input type="text" id="city" name="city" required 
+                   style="width: 100%; padding: 10px; margin-bottom: 15px; border: 1px solid #ccc; border-radius: 4px;">
+
+            <label for="zipcode" style="display: block; margin-bottom: 5px; font-weight: bold;">Zip Code:</label>
+            <input type="text" id="zipcode" name="zipcode" required 
+                   style="width: 100%; padding: 10px; margin-bottom: 15px; border: 1px solid #ccc; border-radius: 4px;">
+        </div>
+
+        <div class="payment-section" style="margin-top: 30px; text-align: left; padding-top: 20px; border-top: 1px solid #eee;">
+            <h4 style="color: #007bff; margin-bottom: 15px;">Payment Method</h4>
+
+            <input type="radio" id="cod" name="payment_method" value="COD" required checked>
+            <label for="cod" style="font-weight: bold; margin-left: 5px;">Cash on Delivery (COD)</label><br>
+            
+            <input type="radio" id="online" name="payment_method" value="Online" disabled>
+            <label for="online" style="color: #999; margin-left: 5px;">Online Payment (Future Integration)</label>
+        </div>
+
+        <div style="margin-top: 40px; text-align: center;">
+            <a href="{% url 'cart' %}" style="margin-right: 20px; color: #007bff; text-decoration: none;">
+                ← Back to Cart
+            </a>
+            <button type="submit" style="padding: 10px 20px; background-color: #28a745; color: white; border: none; border-radius: 5px; font-weight: bold; cursor: pointer;">
+                Place Order
+            </button>
+        </div>
+
+        
+
+    </form>
+    </div>
+   {% endblock content %}>
+
+
+
+        
